@@ -1,4 +1,4 @@
-import { Document, Link, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import { Document, Font, Link, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 import type { ResumeData, Role } from "./resume-schema";
 import {
@@ -15,6 +15,9 @@ import {
 // which keeps the text real and ATS-readable without bundling a font file.
 const CM = 28.35;
 
+// Never split words with hyphens: a hyphenated word is harder for ATS to read.
+Font.registerHyphenationCallback((word) => [word]);
+
 const c = (hex: string) => `#${hex}`;
 
 const s = StyleSheet.create({
@@ -27,9 +30,9 @@ const s = StyleSheet.create({
     paddingBottom: 1.6 * CM,
     paddingHorizontal: 1.7 * CM,
   },
-  name: { fontFamily: "Helvetica-Bold", fontSize: 20, color: c(COLOURS.heading), marginBottom: 2 },
+  name: { fontFamily: "Helvetica-Bold", fontSize: 20, lineHeight: 1.2, color: c(COLOURS.heading), marginBottom: 3 },
   headline: { fontSize: 12, color: c(COLOURS.muted), marginBottom: 4 },
-  contact: { flexDirection: "row", flexWrap: "wrap", marginBottom: 2 },
+  contact: { marginBottom: 2 },
   sep: { color: c(COLOURS.muted) },
   link: { color: c(COLOURS.link), textDecoration: "none" },
   workRights: { marginBottom: 4 },
@@ -131,7 +134,7 @@ function ResumePdf({ data }: { data: ResumeData }) {
         {h.headline.trim() ? <Text style={s.headline}>{h.headline}</Text> : null}
 
         {contact.length ? (
-          <View style={s.contact}>
+          <Text style={s.contact}>
             {contact.map((item, i) => (
               <Text key={i}>
                 {i > 0 ? <Text style={s.sep}>{"  |  "}</Text> : null}
@@ -144,7 +147,7 @@ function ResumePdf({ data }: { data: ResumeData }) {
                 )}
               </Text>
             ))}
-          </View>
+          </Text>
         ) : null}
         {data.workRights.trim() ? <Text style={s.workRights}>{data.workRights}</Text> : null}
 

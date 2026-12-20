@@ -215,17 +215,14 @@
   font-size: clamp(0.92rem, 1.12vw, 1.08rem);
   color: var(--before-ink);
 }
-.pair-before::after {
-  content: "";
-  position: absolute;
-  left: clamp(1.5rem, 4vw, 3.5rem);
-  right: clamp(1.5rem, 4vw, 3.5rem);
-  top: 52%;
-  height: 1.5px;
-  background: var(--flag);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 520ms var(--ease-out);
+.strike {
+  background-image: linear-gradient(var(--flag), var(--flag));
+  background-repeat: no-repeat;
+  background-position: right 58%;
+  background-size: 0% 1.5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 520ms var(--ease-out);
 }
 .pair-after {
   max-width: 44ch;
@@ -259,7 +256,7 @@
 .pair[data-state="active"] .pair-after { opacity: 0.3; }
 
 .pair[data-state="done"] .pair-before { opacity: 0.5; }
-.pair[data-state="done"] .pair-before::after { transform: scaleX(1); }
+.pair[data-state="done"] .strike { background-size: 100% 1.5px; }
 .pair[data-state="done"] .pair-stamp { opacity: 1; transform: scale(1); background: var(--accent); color: var(--accent-ink); }
 .pair[data-state="done"] .pair-after { opacity: 1; transform: none; }
 
@@ -385,7 +382,6 @@
   }
   .pair[data-current] { opacity: 1; }
   .pair-before { justify-self: center; text-align: center; align-self: end; padding-bottom: 1.5rem; font-size: 1.15rem; }
-  .pair-before::after { left: 1.5rem; right: 1.5rem; }
   .pair-after { align-self: start; padding-top: 1.5rem; font-size: 1.15rem; transform: none; }
   .pair-stamp { width: auto; padding: 0.45rem 0.9rem; font-size: 0.78rem; }
 
@@ -405,7 +401,7 @@
   .stage { position: relative; height: auto; min-height: 100vh; min-height: 100svh; }
   .act-rewrite .stage { min-height: 0; }
   .rewrite-grid { grid-auto-rows: auto; gap: 1.25rem; padding-block: 1rem 3rem; }
-  .pair-before, .pair-after, .pair-stamp, .pair-before::after, .pair { transition: none; }
+  .pair-before, .pair-after, .pair-stamp, .strike, .pair { transition: none; }
   .sheet { will-change: auto; }
 
   @media (max-width: 860px) {

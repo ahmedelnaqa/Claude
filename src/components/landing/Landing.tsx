@@ -171,7 +171,7 @@ export function Landing() {
                 >
                   <p className="pair-before">
                     <span className="sr-only">Before: </span>
-                    {pair.before}
+                    <span className="strike">{pair.before}</span>
                   </p>
                   <p className="pair-stamp">
                     <span className="sr-only">Rule: </span>
