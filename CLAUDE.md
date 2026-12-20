@@ -18,7 +18,7 @@ Use these skills whenever the work touches resume content or the wording the app
 - **`/humanizer:humanizer`**: use it on any generated resume text, UI copy and prompts that produce prose, so the output reads like a person wrote it and not like AI.
 - **`/scroll-craft:scroll-craft`**: use it for the website itself, meaning the landing page, hero, scroll-driven sections and overall visual design, so the site feels premium and not like a template. Check desktop, mobile and reduced-motion states.
 
-- **Vercel** (the Vercel plugin/connector): hosting and deploys. Use it to create deployments, read build logs (`list_deployment_events`) and runtime errors (`get_runtime_errors`, `get_runtime_logs`), and manage environment variables. Project: `au-resume-creator` in the `asalnaqa-1001` team. `ANTHROPIC_API_KEY` must be set in the Vercel project settings (Production and Preview); never put it in code or in a deploy payload.
+- **Vercel** (the Vercel plugin/connector): hosting and deploys. Use it to create deployments, read build logs (`list_deployment_events`) and runtime errors (`get_runtime_errors`, `get_runtime_logs`), and manage environment variables. Project: `au-resume-creator` in the `asalnaqa-1001` team. `ANTHROPIC_API_KEY` must be set in the Vercel project settings (Production and Preview); never put it in code or in a deploy payload. Production (`au-resume-creator-asalnaqa-1001.vercel.app`) is public; preview deployments stay behind Vercel login. Pushing to `main` on `ahmedelnaqa/Claude` deploys to production.
 
 AU resume rules decide the structure and content of the resume, and the humanizer decides its wording. Scroll-craft covers the website's look and motion, not the generated resume. The resume output stays plain and ATS-safe.
 
