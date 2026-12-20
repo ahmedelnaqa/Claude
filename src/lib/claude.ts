@@ -61,7 +61,10 @@ export async function convertResume(input: {
     if (err instanceof Anthropic.RateLimitError) {
       throw new ConversionError("The service is busy. Please try again in a minute.", 503);
     }
-    if (err instanceof Anthropic.AuthenticationError) {
+    if (
+      err instanceof Anthropic.AuthenticationError ||
+      (err instanceof Error && err.name === "CredentialsError")
+    ) {
       console.error("Anthropic authentication failed: check ANTHROPIC_API_KEY.");
       throw new ConversionError("The converter isn't set up correctly.", 500);
     }
